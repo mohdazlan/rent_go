@@ -1,29 +1,25 @@
-import { Link } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
+import React from 'react';
+import { Stack, router } from 'expo-router';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { Feather } from '@expo/vector-icons';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-
-export default function ModalScreen() {
+const Modal = () => {
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title">This is a modal</ThemedText>
-      <Link href="/" dismissTo style={styles.link}>
-        <ThemedText type="link">Go to home screen</ThemedText>
-      </Link>
-    </ThemedView>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <Stack.Screen
+        options={{
+          headerTitle: 'Modal',
+          headerLeft: () => (
+            <TouchableOpacity onPress={() => router.back()}>
+              <Feather name="x" size={24} />
+            </TouchableOpacity>
+          ),
+        }}
+      />
+      <Text>Modal</Text>
+    </View>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-});
+export default Modal;

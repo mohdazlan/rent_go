@@ -38,6 +38,15 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "assets/fonts/mon-b.ttf",
+            "assets/fonts/mon-sb.ttf"
+          ]
+        }
       ]
     ],
     "experiments": {
